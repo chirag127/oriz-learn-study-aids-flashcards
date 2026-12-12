@@ -2,6 +2,8 @@
 import Base from '@chirag127/oriz-shell/BaseLayout.astro'
 import Header from '@chirag127/oriz-shell/Header.astro'
 import Footer from '@chirag127/oriz-shell/Footer.astro'
+import { buttonVariants, cn } from '@chirag127/oriz-shell'
+import { Card, CardContent, CardHeader, CardTitle } from '@chirag127/oriz-shell/ui/card'
 import QuizApp from '../components/QuizApp.tsx'
 import '../styles/global.css'
 
@@ -50,11 +52,26 @@ const features = [
   </Fragment>
   <Header slot="header" name="Oriz Quiz" homeHref="/" badge="QZ" section="Quiz" nav={nav} />
   <div class="flex w-full flex-col lg:flex-row lg:gap-8">
-    <aside aria-label="Contents" class="mb-4 lg:mb-0 lg:w-64 lg:shrink-0 lg:self-start lg:rounded-xl lg:border lg:bg-card lg:p-4">
-      <p class="mb-2 px-2 text-sm font-semibold text-muted-foreground">On this page</p>
-      <ul class="flex flex-wrap gap-1 lg:grid">
-        {toc.map((t) => <li><a href={`#${t.id}`} class="block rounded-md px-2 py-1.5 text-sm hover:bg-muted">{t.label}</a></li>)}
-      </ul>
+    <aside aria-label="Contents" class="mb-4 lg:mb-0 lg:w-64 lg:shrink-0 lg:self-start">
+      <Card size="sm">
+        <CardHeader>
+          <CardTitle className="text-sm text-muted-foreground">On this page</CardTitle>
+        </CardHeader>
+        <CardContent className="gap-1">
+          <ul class="flex flex-wrap gap-1 lg:grid">
+            {toc.map((t) => (
+              <li>
+                <a
+                  href={`#${t.id}`}
+                  class={cn(buttonVariants({ variant: 'ghost', size: 'sm' }), 'w-full justify-start')}
+                >
+                  {t.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </CardContent>
+      </Card>
     </aside>
     <article class="min-w-0 flex-1">
       <div class="space-y-2">
@@ -65,9 +82,15 @@ const features = [
       <h2 id="about" class="mt-10 scroll-mt-4 text-xl font-semibold">How it works</h2>
       <ul class="mt-3 grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr))]">
         {features.map(([h, p]) => (
-          <li class="rounded-lg border bg-card p-4">
-            <h3 class="text-lg font-semibold">{h}</h3>
-            <p class="mt-1 text-sm text-muted-foreground">{p}</p>
+          <li>
+            <Card size="sm" className="h-full">
+              <CardHeader>
+                <CardTitle className="text-lg">{h}</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p class="text-sm text-muted-foreground">{p}</p>
+              </CardContent>
+            </Card>
           </li>
         ))}
       </ul>
