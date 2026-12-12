@@ -124,7 +124,7 @@ export default function QuizApp() {
   const result = stage === 'result' ? scoreQuiz(questions, chosen) : null
 
   return (
-    <div className="mx-auto w-full max-w-3xl px-4 pb-24">
+    <div className="w-full pb-8">
       <ModeTabs mode={mode} setMode={(m) => { setMode(m); setStage('setup'); setError('') }} disabled={stage === 'loading'} />
 
       {stage === 'setup' && (
@@ -137,8 +137,8 @@ export default function QuizApp() {
 
       {stage === 'loading' && (
         <div className="slate mt-6 grid place-items-center gap-4 p-12 text-center">
-          <div className="marker text-2xl text-[var(--chalk-yellow)] animate-pulse">thinking...</div>
-          <p className="text-[var(--oz-muted)]">Writing your {mode === 'quiz' ? 'quiz' : 'flashcards'} with AI</p>
+          <div className="text-2xl font-semibold text-foreground animate-pulse">thinking...</div>
+          <p className="text-muted-foreground">Writing your {mode === 'quiz' ? 'quiz' : 'flashcards'} with AI</p>
           <button className="option-btn slate px-4 py-2" onClick={() => abortRef.current?.abort()}>Cancel</button>
         </div>
       )}
@@ -180,9 +180,9 @@ function ModeTabs({ mode, setMode, disabled }: { mode: Mode; setMode: (m: Mode) 
       {(['quiz', 'cards'] as Mode[]).map((m) => (
         <button key={m} role="tab" aria-selected={mode === m} disabled={disabled}
           onClick={() => setMode(m)}
-          className={`marker rounded-t-xl border-2 px-5 py-2 text-lg transition ${
-            mode === m ? 'border-[var(--chalk-yellow)] bg-[var(--oz-surface)] text-[var(--chalk-yellow)]'
-              : 'border-transparent text-[var(--oz-muted)] hover:text-[var(--oz-fg)]'}`}>
+          className={`marker rounded-t-xl border px-5 py-2 text-lg transition ${
+            mode === m ? 'border-primary bg-card text-foreground'
+              : 'border-transparent text-muted-foreground hover:text-foreground'}`}>
           {m === 'quiz' ? 'MCQ Quiz' : 'Flashcards'}
         </button>
       ))}
@@ -194,20 +194,20 @@ function SetupPanel(p: any) {
   return (
     <section className="slate mt-0 grid gap-4 rounded-tl-none p-5 md:p-6">
       <label className="grid gap-2">
-        <span className="marker text-[var(--chalk-yellow)]">Paste your notes or a topic</span>
+        <span className="marker text-foreground">Paste your notes or a topic</span>
         <textarea className="field min-h-40 w-full resize-y p-3" value={p.source}
           onChange={(e) => p.setSource(e.target.value)}
           placeholder="e.g. Paste a chapter, or type: 'The French Revolution causes and outcomes'" />
       </label>
       <div className="grid gap-4 sm:grid-cols-3 [&>label]:min-w-0">
         <label className="grid gap-1 text-sm">
-          <span className="text-[var(--oz-muted)]">How many</span>
+          <span className="text-muted-foreground">How many</span>
           <input type="number" min={3} max={30} value={p.count} className="field p-2"
             onChange={(e) => p.setCount(Math.max(3, Math.min(30, +e.target.value || 8)))} />
         </label>
         {p.mode === 'quiz' && (
           <label className="grid gap-1 text-sm">
-            <span className="text-[var(--oz-muted)]">Difficulty</span>
+            <span className="text-muted-foreground">Difficulty</span>
             <select className="field p-2" value={p.difficulty} onChange={(e) => p.setDifficulty(e.target.value)}>
               <option value="easy">Easy</option>
               <option value="medium">Medium</option>
@@ -216,20 +216,20 @@ function SetupPanel(p: any) {
           </label>
         )}
         <label className="grid gap-1 text-sm">
-          <span className="text-[var(--oz-muted)]">AI model</span>
+          <span className="text-muted-foreground">AI model</span>
           <select className="field p-2" value={p.model} onChange={(e) => p.setModel(e.target.value)}>
             <option value="">Auto (failover)</option>
             {p.models.map((m: string) => <option key={m} value={m}>{m}</option>)}
           </select>
         </label>
       </div>
-      {p.error && <p className="rounded-md border-2 border-[var(--oz-accent)] bg-[rgba(226,59,59,0.12)] p-3 text-sm">{p.error}</p>}
+      {p.error && <p className="rounded-md border border-destructive bg-destructive/10 p-3 text-sm">{p.error}</p>}
       <div className="flex flex-wrap items-center gap-3">
         <button className="buzzer px-8 py-3 text-lg" onClick={p.onGenerate}>
           {p.mode === 'quiz' ? 'Make quiz' : 'Make cards'}
         </button>
-        <button className="marker text-[var(--chalk-blue)] underline" onClick={() => p.setSource('')}>Clear</button>
-        <span className="text-xs text-[var(--oz-muted)]">Empty = uses a sample topic.</span>
+        <button className="marker text-primary underline" onClick={() => p.setSource('')}>Clear</button>
+        <span className="text-xs text-muted-foreground">Empty = uses a sample topic.</span>
       </div>
     </section>
   )
@@ -242,9 +242,9 @@ function QuizView(p: {
   return (
     <section className="slate mt-6 grid gap-5 p-5 md:p-7">
       <div className="flex items-center justify-between text-sm">
-        <span className="marker text-[var(--chalk-yellow)]">Q{p.index + 1} / {p.total}</span>
-        <span aria-live="polite" className="marker text-lg">
-          {p.streak >= 2 && <span className="text-[var(--chalk-yellow)]">{'*'.repeat(Math.min(p.streak, 5))} {p.streak} streak!</span>}
+        <span className="marker text-foreground">Q{p.index + 1} / {p.total}</span>
+        <span aria-live="polite" className="text-lg font-semibold">
+          {p.streak >= 2 && <span className="text-foreground">{'*'.repeat(Math.min(p.streak, 5))} {p.streak} streak!</span>}
         </span>
       </div>
       <h2 className="text-xl md:text-2xl">{p.question.q}</h2>
@@ -256,7 +256,7 @@ function QuizView(p: {
           return (
             <button key={i} disabled={p.locked} onClick={() => p.onAnswer(i)}
               className={`option-btn slate flex items-center gap-3 p-3 text-left ${cls}`}>
-              <span className="marker grid h-8 w-8 shrink-0 place-items-center rounded-full border-2 border-[var(--oz-border)]">
+              <span className="marker grid h-8 w-8 shrink-0 place-items-center rounded-full border border-border">
                 {String.fromCharCode(65 + i)}
               </span>
               <span>{opt}</span>
@@ -267,8 +267,8 @@ function QuizView(p: {
       {p.locked && (
         <div className="grid gap-3">
           {p.question.explanation && (
-            <p className="rounded-md border-l-4 border-[var(--chalk-blue)] bg-[rgba(0,0,0,0.2)] p-3 text-sm">
-              <b className="marker text-[var(--chalk-blue)]">Why:</b> {p.question.explanation}
+            <p className="rounded-md border-l-4 border-primary bg-muted p-3 text-sm">
+              <b className="marker text-primary">Why:</b> {p.question.explanation}
             </p>
           )}
           <button className="buzzer self-start px-6 py-2" onClick={p.onNext}>
@@ -284,19 +284,19 @@ function ResultView(p: { result: ReturnType<typeof scoreQuiz>; questions: Questi
   const grade = p.result.percent >= 90 ? 'Top of the class!' : p.result.percent >= 70 ? 'Solid work.' : p.result.percent >= 50 ? 'Keep studying.' : 'Back to the board.'
   return (
     <section className="slate mt-6 grid gap-5 p-6 text-center">
-      <div className="chalk-underline mx-auto">
-        <div className="marker text-6xl text-[var(--chalk-yellow)]">{p.result.percent}%</div>
+      <div className="mx-auto">
+        <div className="text-6xl font-bold text-foreground">{p.result.percent}%</div>
       </div>
       <p className="text-lg">{p.result.correct} / {p.result.total} correct — <span className="marker">{grade}</span></p>
       {p.result.wrong.length > 0 && (
         <details className="text-left">
-          <summary className="marker cursor-pointer text-[var(--chalk-blue)]">Review {p.result.wrong.length} missed</summary>
+          <summary className="marker cursor-pointer text-primary">Review {p.result.wrong.length} missed</summary>
           <ul className="mt-3 grid gap-3">
             {p.result.wrong.map((w) => (
               <li key={w.index} className="slate p-3 text-sm">
                 <p className="font-semibold">{w.question.q}</p>
                 <p className="option-correct mt-1 rounded p-1">Correct: {w.question.options[w.question.answer]}</p>
-                {w.question.explanation && <p className="mt-1 text-[var(--oz-muted)]">{w.question.explanation}</p>}
+                {w.question.explanation && <p className="mt-1 text-muted-foreground">{w.question.explanation}</p>}
               </li>
             ))}
           </ul>
@@ -320,7 +320,7 @@ function ReviewView(p: {
   if (!card) {
     return (
       <section className="slate mt-6 grid gap-4 p-8 text-center">
-        <div className="marker text-3xl text-[var(--chalk-yellow)]">Deck done!</div>
+        <div className="text-3xl font-semibold text-foreground">Deck done!</div>
         <p>All due cards reviewed. Come back later — spaced repetition schedules the rest.</p>
         <div className="flex flex-wrap justify-center gap-3">
           <button className="option-btn slate px-5 py-2" onClick={() => download(`${p.deck.title}.csv`, deckToCsv(p.deck), 'text/csv')}>Export CSV</button>
@@ -332,14 +332,14 @@ function ReviewView(p: {
   return (
     <section className="mt-6 grid gap-4">
       <div className="flex items-center justify-between text-sm">
-        <span className="marker text-[var(--chalk-yellow)]">{p.deck.title}</span>
-        <span className="text-[var(--oz-muted)]">{p.queue.length} left</span>
+        <span className="marker text-foreground">{p.deck.title}</span>
+        <span className="text-muted-foreground">{p.queue.length} left</span>
       </div>
       <button className={`flip slate aspect-[3/2] w-full text-center text-xl ${p.flipped ? 'is-flipped' : ''}`}
         onClick={p.onFlip} aria-label="Flip card">
         <div className="flip-inner h-full">
           <div className="flip-face"><span>{card.front}</span></div>
-          <div className="flip-face flip-back"><span className="text-[var(--chalk-yellow)]">{card.back}</span></div>
+          <div className="flip-face flip-back"><span className="text-foreground">{card.back}</span></div>
         </div>
       </button>
       {!p.flipped ? (
@@ -353,7 +353,7 @@ function ReviewView(p: {
           ))}
         </div>
       )}
-      <button className="marker mx-auto text-[var(--chalk-blue)] underline" onClick={p.onDone}>Exit deck</button>
+      <button className="marker mx-auto text-primary underline" onClick={p.onDone}>Exit deck</button>
     </section>
   )
 }
@@ -361,7 +361,7 @@ function ReviewView(p: {
 function SavedDecks({ decks, onOpen, onDelete }: { decks: Deck[]; onOpen: (d: Deck) => void; onDelete: (id: string) => void }) {
   return (
     <section className="mt-10 grid gap-3">
-      <h2 className="chalk-underline marker w-fit text-2xl text-[var(--chalk-yellow)]">Saved decks</h2>
+      <h2 className="marker w-fit text-2xl text-foreground">Saved decks</h2>
       <ul className="grid gap-2">
         {decks.map((d) => {
           const due = dueCards(d).length
@@ -369,7 +369,7 @@ function SavedDecks({ decks, onOpen, onDelete }: { decks: Deck[]; onOpen: (d: De
             <li key={d.id} className="slate flex items-center justify-between gap-3 p-3">
               <button className="text-left" onClick={() => onOpen(d)}>
                 <span className="font-semibold">{d.title}</span>
-                <span className="ml-2 text-sm text-[var(--oz-muted)]">{d.cards.length} cards · {due} due</span>
+                <span className="ml-2 text-sm text-muted-foreground">{d.cards.length} cards · {due} due</span>
               </button>
               <button className="option-btn slate px-3 py-1 text-sm" onClick={() => onDelete(d.id)} aria-label={`Delete ${d.title}`}>Delete</button>
             </li>

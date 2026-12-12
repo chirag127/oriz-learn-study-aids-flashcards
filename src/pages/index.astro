@@ -1,8 +1,9 @@
 ---
-import Base from '../layouts/Base.astro'
-import OzToolShell from '@chirag127/oz-chrome/components/OzToolShell.astro'
+import Base from '@chirag127/oriz-shell/BaseLayout.astro'
+import Header from '@chirag127/oriz-shell/Header.astro'
+import Footer from '@chirag127/oriz-shell/Footer.astro'
 import QuizApp from '../components/QuizApp.tsx'
-import '../styles/theme.css'
+import '../styles/global.css'
 
 const SITE = 'https://quiz.oriz.in'
 const title = 'AI Quiz & Flashcard Maker — free, no signup | quiz.oriz.in'
@@ -10,54 +11,67 @@ const desc =
   'Free AI quiz maker: paste notes or a topic for instant MCQ quizzes or spaced-repetition flashcards. Scored, exportable, 100% in-browser — no upload, no signup.'
 const ogImage = `${SITE}/screenshots/desktop.png`
 
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'SoftwareApplication',
-  name: 'oriz Quiz — AI Quiz & Flashcard Maker',
-  applicationCategory: 'EducationalApplication',
-  operatingSystem: 'Web',
-  url: SITE,
-  description: desc,
-  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-}
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'oriz Quiz — AI Quiz & Flashcard Maker',
+    applicationCategory: 'EducationalApplication',
+    operatingSystem: 'Web',
+    url: SITE,
+    description: desc,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  },
+]
+const toc = [
+  { id: 'tool', label: 'Make a quiz' },
+  { id: 'about', label: 'How it works' },
+]
+const nav = [{ label: 'Make a quiz', href: '/#tool' }]
+const features = [
+  ['MCQ quiz', 'Scored multiple-choice questions with a short reason for each answer.'],
+  ['Flashcards', 'Spaced repetition (SM-2) decks saved in your browser.'],
+  ['Export', 'Download TXT, JSON or CSV. Works with Anki and Quizlet.'],
+  ['Private', 'Runs in your browser. Nothing is uploaded and no signup is needed.'],
+]
 ---
 
-<Base title={title} description={desc}>
-  <link slot="head" rel="canonical" href={SITE} />
-  <meta slot="head" property="og:url" content={SITE} />
-  <meta slot="head" property="og:image" content={ogImage} />
-  <meta slot="head" property="og:site_name" content="quiz.oriz.in" />
-  <meta slot="head" name="twitter:card" content="summary_large_image" />
-  <meta slot="head" name="twitter:title" content={title} />
-  <meta slot="head" name="twitter:description" content={desc} />
-  <meta slot="head" name="twitter:image" content={ogImage} />
-  <script
-    slot="head"
-    type="application/ld+json"
-    set:html={JSON.stringify(jsonLd)}
-  />
-
-  <OzToolShell site="quiz" title="Quiz Lab" themeColor="#e23b3b">
-    <section class="mx-auto w-full max-w-2xl px-4 pt-12 text-center md:pt-16">
-      <p class="marker text-lg text-[var(--chalk-blue)]">study smarter, not longer</p>
-      <h1 class="mt-2 text-4xl leading-tight md:text-6xl">
-        AI quiz &amp; flashcard maker from your <span class="chalk-underline">notes</span>
-      </h1>
-      <p class="mx-auto mt-4 max-w-xl text-[var(--oz-muted)]">
-        Paste a topic or your notes. AI writes a scored MCQ quiz or spaced-repetition
-        flashcards in seconds. Free, no signup, nothing leaves your browser.
-      </p>
-      <a href="#tool" class="buzzer mt-6 inline-block px-8 py-3 text-lg">Make my quiz</a>
-    </section>
-
-    <div id="tool">
-      <QuizApp client:load />
-    </div>
-
-    <Fragment slot="footer">
-      <a href="https://github.com/chirag127/oriz-quiz" rel="noopener">Source</a>
-      <span aria-hidden="true"> · </span>
-      <span>100% client-side · MIT</span>
-    </Fragment>
-  </OzToolShell>
+<Base title={title} description={desc} siteName="Oriz Quiz" siteUrl={SITE} jsonLd={jsonLd} isAppPage>
+  <Fragment slot="head">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={desc} />
+    <meta name="twitter:image" content={ogImage} />
+    <script is:inline src="/registerSW.js"></script>
+  </Fragment>
+  <Header slot="header" name="Oriz Quiz" homeHref="/" badge="QZ" section="Quiz" nav={nav} />
+  <div class="flex w-full flex-col lg:flex-row lg:gap-8">
+    <aside aria-label="Contents" class="mb-4 lg:mb-0 lg:w-64 lg:shrink-0 lg:self-start lg:rounded-xl lg:border lg:bg-card lg:p-4">
+      <p class="mb-2 px-2 text-sm font-semibold text-muted-foreground">On this page</p>
+      <ul class="flex flex-wrap gap-1 lg:grid">
+        {toc.map((t) => <li><a href={`#${t.id}`} class="block rounded-md px-2 py-1.5 text-sm hover:bg-muted">{t.label}</a></li>)}
+      </ul>
+    </aside>
+    <article class="min-w-0 flex-1">
+      <div class="space-y-2">
+        <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">AI quiz and flashcard maker</h1>
+        <p class="oriz-reading text-muted-foreground">Paste a topic or your notes. AI writes a scored MCQ quiz or spaced-repetition flashcards in seconds. Free, no signup, nothing leaves your browser.</p>
+      </div>
+      <div id="tool" class="mt-6 scroll-mt-4"><QuizApp client:load /></div>
+      <h2 id="about" class="mt-10 scroll-mt-4 text-xl font-semibold">How it works</h2>
+      <ul class="mt-3 grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr))]">
+        {features.map(([h, p]) => (
+          <li class="rounded-lg border bg-card p-4">
+            <h3 class="text-lg font-semibold">{h}</h3>
+            <p class="mt-1 text-sm text-muted-foreground">{p}</p>
+          </li>
+        ))}
+      </ul>
+    </article>
+  </div>
+  <Footer slot="footer" name="Oriz Quiz" blurb="Free AI quiz and flashcard maker. 100% client-side." sectionTitle="Quiz" links={nav} more={[{ label: 'Source', href: 'https://github.com/chirag127/oriz-quiz' }]} credit="100% client-side. MIT." />
 </Base>

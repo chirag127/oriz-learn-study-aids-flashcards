@@ -17,19 +17,20 @@
   "dependencies": {
     "@astrojs/react": "^7.1.2",
     "@astrojs/sitemap": "^3.7.4",
+    "@chirag127/oriz-design": "file:../oriz-kit/packages/oriz-design",
+    "@chirag127/oriz-shell": "file:../oriz-kit/packages/oriz-shell",
     "@chirag127/oz-ai": "^0.3.3",
-    "@chirag127/oz-chrome": "^0.1.0",
     "@chirag127/oz-file": "^0.1.0",
-    "@chirag127/oz-tokens-base": "^0.1.0",
-    "@fontsource-variable/fraunces": "^5.3.0",
-    "@fontsource/schoolbell": "^5.3.0",
     "@gpt4free/g4f.dev": "^1.1.2",
     "@tailwindcss/vite": "^4.3.1",
     "@vite-pwa/astro": "^2.0.0",
-    "astro": "^7.4.4",
+    "astro": "^7.5.1",
+    "lucide-react": "^1.90.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "tailwindcss": "^4.3.1"
+    "shadcn": "^4.24.1",
+    "tailwindcss": "^4.3.1",
+    "tw-animate-css": "^1.4.0"
   },
   "devDependencies": {
     "@types/node": "^26.6.6",

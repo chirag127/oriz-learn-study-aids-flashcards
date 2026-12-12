@@ -1,0 +1,34 @@
+@import '@chirag127/oriz-design/globals.css';
+@source '../../node_modules/@chirag127/oriz-shell/src';
+
+html { font-size: 18px; }
+body { line-height: 1.6; }
+
+@layer components {
+  .slate { background: var(--card); color: var(--card-foreground); border: 1px solid var(--border); border-radius: var(--radius); }
+  .buzzer {
+    background: var(--primary); color: var(--primary-foreground); border-radius: var(--radius);
+    font-weight: 600; transition: opacity .15s;
+  }
+  .buzzer:hover { opacity: .9; }
+  .marker { font-weight: 600; }
+  .option-btn { transition: background .15s, border-color .15s; }
+  .option-btn:hover:not(:disabled) { background: var(--muted); border-color: var(--ring); }
+  .option-correct { border-color: #16a34a !important; background: color-mix(in oklab, #16a34a 14%, transparent) !important; }
+  .option-wrong { border-color: var(--destructive) !important; background: color-mix(in oklab, var(--destructive) 14%, transparent) !important; }
+  .field {
+    width: 100%; min-width: 0; max-width: 100%; background: var(--background);
+    border: 1px solid var(--input); border-radius: calc(var(--radius) * .8); color: var(--foreground);
+  }
+  select.field { text-overflow: ellipsis; }
+  .field:focus-visible, .buzzer:focus-visible, .option-btn:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+  .flip { perspective: 1200px; }
+  .flip-inner { transition: transform .5s ease; transform-style: preserve-3d; position: relative; }
+  .flip.is-flipped .flip-inner { transform: rotateY(180deg); }
+  .flip-face { backface-visibility: hidden; position: absolute; inset: 0; display: grid; place-items: center; padding: 1.5rem; }
+  .flip-back { transform: rotateY(180deg); }
+  .confetti-canvas { position: fixed; inset: 0; pointer-events: none; z-index: 60; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flip-inner, .buzzer, .option-btn { transition: none !important; }
+}
