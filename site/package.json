@@ -17,8 +17,8 @@
   "dependencies": {
     "@astrojs/react": "^7.1.2",
     "@astrojs/sitemap": "^3.7.4",
-    "@chirag127/oriz-design": "file:../../../../kit/packages/oriz-design",
-    "@chirag127/oriz-shell": "file:../../../../kit/packages/oriz-shell",
+    "@chirag127/oriz-design": "file:../../../../oriz-kit/packages/oriz-design",
+    "@chirag127/oriz-shell": "file:../../../../oriz-kit/packages/oriz-shell",
     "@chirag127/oz-ai": "^0.3.3",
     "@chirag127/oz-file": "^0.1.0",
     "@gpt4free/g4f.dev": "^1.1.2",
