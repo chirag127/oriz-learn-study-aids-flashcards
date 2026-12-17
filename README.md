@@ -2,7 +2,7 @@
 
 > AI quiz + flashcard maker — paste notes or a topic, get an MCQ quiz or SM-2 flashcards. 100% client-side.
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-e23b3b.svg)](./LICENSE)
+[![License: AGPL-3.0-or-later](https://img.shields.io/badge/License-AGPL--3.0--or--later-e23b3b.svg)](./LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/chirag127/oriz-quiz?style=social)](https://github.com/chirag127/oriz-quiz/stargazers)
 [![last commit](https://img.shields.io/github/last-commit/chirag127/oriz-quiz)](https://github.com/chirag127/oriz-quiz/commits/main)
 ![Astro](https://img.shields.io/badge/built%20with-Astro-ff5d01?logo=astro&logoColor=white)
@@ -93,4 +93,4 @@ Stable.
 
 ## License
 
-MIT (c) 2026 Chirag Singhal
+AGPL-3.0-or-later (c) 2026 Chirag Singhal
